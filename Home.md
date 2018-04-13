@@ -24,7 +24,9 @@ Once you have an account, you can log into `latte.csua.berkeley.edu` over SSH. T
 
 `slurmctld` is meant for testing only. There are limits to the amount of compute you can use while in this machine.
 
-The `/datasets/` directory has some publicly-available datasets to use in `/datasets/share/`. If you are using your own dataset, please place them in `/datasets/` because the contents of `/home/` are mounted over a network filesystem and __will__ be slower.
+The `/datasets/` directory has some publicly-available datasets to use in `/datasets/share/`. If you are using your own dataset, please place them in `/datasets/` inside a subdirectory of your choosing. `/datasets/` has the restricted deletion bit set, so anything you put in your subdirectory cannot be deleted by anyone but you (and root). Make sure to check if the dataset you're adding does not already exist.
+
+When you first login, you will have an empty home directory. The contents of your home directory on soda are in `/sodahome/`, which is mounted over a network filesystem and __will__ be slower than `/home`. While it may be annoying to copy files over, I assure you nothing is worse than doing file operations over an network-mounted file system.
 
 Once you run your program and it works, you can submit a job.
 
@@ -32,7 +34,7 @@ Once you run your program and it works, you can submit a job.
 
 Slurm is used to manage the job scheduling on `latte`.
 
-To run a job, you need to submit it using the `srun` command. [You can read about how to use Slurm here][1].
+To run a job, you need to submit it using the `sbatch` command. [You can read about how to use Slurm here][1].
 
 This will send the job to one of the GPU nodes and run the job.
 
